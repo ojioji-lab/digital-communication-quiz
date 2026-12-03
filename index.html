@@ -42,7 +42,13 @@
   .subj .meta{display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-size:.82rem;color:var(--muted);gap:8px}
   .subj .go{font-weight:800;color:var(--accent);white-space:nowrap}
   .modes{display:grid;gap:12px}
-  @media(min-width:640px){.modes{grid-template-columns:1fr 1fr}}
+  .modes #panelSubject .secttl,.modes #panelYear .secttl{margin-top:8px}
+  @media(min-width:640px){
+    .modes{grid-template-columns:1fr 1fr}
+    .modes #modeSubjectBtn{grid-column:1;grid-row:1}
+    .modes #modeYearBtn{grid-column:2;grid-row:1}
+    .modes #panelSubject,.modes #panelYear{grid-column:1/-1;grid-row:2}
+  }
   .modebtn{background:var(--surface);border:1.5px solid var(--line);border-radius:var(--radius);padding:18px 16px;text-align:left;display:flex;flex-direction:column;gap:6px;color:var(--ink);transition:border-color .15s, background .15s}
   .modebtn:hover{border-color:var(--accent)}
   .modebtn:active{transform:scale(.99)}
@@ -136,23 +142,21 @@
         <span class="md">基礎・技術及び理論・法規から1科目を選ぶと、全年度の問題からランダムで20問出題します。苦手科目の集中対策にどうぞ。</span>
         <span class="go">科目を選ぶ →</span>
       </button>
+      <div id="panelSubject" class="hidden">
+        <h2 class="secttl">科目を選ぶ（科目別）</h2>
+        <p class="secsub">選んだ科目の全年度の問題から、ランダムで20問出題します。各問題には、どの年度・回の問題かを表示します。</p>
+        <div class="rows" id="subjectList"></div>
+      </div>
       <button class="modebtn" id="modeYearBtn" type="button" aria-pressed="false">
         <span class="mt">🗓️ 年度別</span>
         <span class="md">令和3年度〜令和8年度の回を選んで、その回の3科目を本試験の形式そのままで解きます。</span>
         <span class="go">年度を選ぶ →</span>
       </button>
-    </div>
-
-    <div id="panelSubject" class="hidden">
-      <h2 class="secttl">科目を選ぶ（科目別）</h2>
-      <p class="secsub">選んだ科目の全年度の問題から、ランダムで20問出題します。各問題には、どの年度・回の問題かを表示します。</p>
-      <div class="rows" id="subjectList"></div>
-    </div>
-
-    <div id="panelYear" class="hidden">
-      <h2 class="secttl">年度（回）を選ぶ（年度別）</h2>
-      <p class="secsub">実際の試験問題と公式の正答表から作った問題です。回を選ぶと、3科目から選んで解けます。</p>
-      <div class="subjects" id="examList"></div>
+      <div id="panelYear" class="hidden">
+        <h2 class="secttl">年度（回）を選ぶ（年度別）</h2>
+        <p class="secsub">実際の試験問題と公式の正答表から作った問題です。回を選ぶと、3科目から選んで解けます。</p>
+        <div class="subjects" id="examList"></div>
+      </div>
     </div>
 
     <div class="howto">
